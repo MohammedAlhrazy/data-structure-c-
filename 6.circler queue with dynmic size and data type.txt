@@ -1,0 +1,145 @@
+#include <iostream>
+#include <string>
+using namespace std;
+template <class t>
+class ArrayCirclerQueue
+{
+    int front;
+    int rear;
+    int length;
+    t *array;
+    int maxsize;
+
+public:
+    ArrayCirclerQueue(int size)
+    {
+        if (size <= 0)
+        {
+            maxsize = 100;
+        }
+        else
+        {
+            maxsize = size;
+            front = 0;
+            rear = maxsize - 1;
+            length = 0;
+            array = new t[maxsize];
+        }
+    }
+
+    bool isEmpty()
+    {
+        return length == 0;
+    }
+
+    bool isFull()
+    {
+        return length == maxsize;
+    }
+
+    void enQueue(t Element)
+    {
+        if (isFull())
+        {
+            cout << "Queue is full\n";
+        }
+        else
+        {
+            rear = (rear + 1) % maxsize;
+            array[rear] = Element;
+            length++;
+        }
+    }
+
+    void deQueue()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue is empty\n";
+        }
+        else
+        {
+            front = (front + 1) % maxsize;
+            length--;
+        }
+    }
+
+    void getFront()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue is empty\n";
+        }
+        else
+        {
+            cout << array[front];
+        }
+    }
+
+    void getRear()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue is empty\n";
+        }
+        else
+        {
+            cout << array[rear];
+        }
+    }
+
+    void printQueue()
+    {
+        if (!isEmpty())
+        {
+            for (int i = front; i != rear; i = (i + 1) % maxsize)
+            {
+                cout << array[i] << " ";
+            }
+            cout << array[rear];
+        }
+        else
+        {
+            cout << "empty Queue ...!\n";
+        }
+    }
+    void search(t search)
+    {
+        int position = -1;
+        if (!isEmpty())
+        {
+            for (int i = front; i != rear; i = (i + 1) % maxsize)
+            {
+                if (array[i] == search)
+                {
+                    position = i;
+                    break;
+                }
+            }
+            if (position == -1)
+            {
+                if (array[rear] == search)
+                {
+                    position = rear;
+                }
+            }
+            cout << "found at position :" << position << "\n";
+        }
+        else
+        {
+            cout << "Queue is empty...!" << endl;
+        }
+    }
+};
+
+int main()
+{
+    ArrayCirclerQueue<string> a(3);
+    a.enQueue("sssss");
+    a.enQueue("mohammed");
+    a.enQueue("alhrazy");
+    a.search("mohammed");
+    a.enQueue("22");
+
+    a.printQueue();
+}

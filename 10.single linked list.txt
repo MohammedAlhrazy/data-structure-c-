@@ -1,0 +1,323 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class LinkedList
+{
+    struct Node
+    {
+        int item;
+        Node *next;
+    };
+    Node *first, *last;
+    int length;
+
+public:
+    LinkedList()
+    {
+        first = last = NULL;
+        length = 0;
+    }
+    bool isEmpty()
+    {
+        return length == 0;
+    }
+    void insertAtFirst(int element)
+    {
+        Node *newNode = new Node;
+        newNode->item = element;
+        if (length == 0)
+        {
+            first = last = newNode;
+            newNode->next = NULL;
+        }
+        else
+        {
+            newNode->next = first;
+            first = newNode;
+        }
+        length++;
+    }
+
+    void insertAtEnd(int element)
+    {
+        Node *newNode = new Node;
+        newNode->item = element;
+        if (length == 0)
+        {
+            first = last = newNode;
+            newNode->next = NULL;
+        }
+        else
+        {
+            last->next = newNode;
+            newNode->next = NULL;
+            last = newNode;
+        }
+        length++;
+    }
+    void insertAtPosition(int position, int element)
+    {
+        if (position < 0 || position > length)
+        {
+            cout << "out of range ...!\n";
+        }
+        else
+        {
+            if (position == 0)
+            {
+                insertAtFirst(element);
+            }
+            else if (position == length)
+            {
+                insertAtEnd(element);
+            }
+            else
+            {
+                Node *newNode = new Node;
+                newNode->item = element;
+                Node *current = first;
+                for (int i = 1; i < position; i++)
+                {
+                    current = current->next;
+                }
+                newNode->next = current->next;
+                current->next = newNode;
+                length++;
+            }
+        }
+    }
+
+    void reavers()
+    {
+        if (isEmpty())
+        {
+            cout << "list is empty ...!\n";
+        }
+        else
+        {
+            Node *current, *nextt, *privious;
+            privious = NULL;
+            current = first;
+            nextt = current->next;
+            while (nextt != NULL)
+            {
+                nextt = current->next;
+                current->next = privious;
+                privious = current;
+                current = nextt;
+            }
+            first = privious;
+        }
+    }
+
+    int search(int element)
+    {
+        if (isEmpty())
+        {
+            cout << "list is empty ...!\n";
+        }
+        else
+        {
+            int position = 0;
+            Node *temp;
+            temp = first;
+            while (temp != NULL)
+            {
+                if (temp->item == element)
+                {
+                    return position;
+                }
+
+                temp = temp->next;
+                position++;
+            }
+            return -1;
+        }
+    }
+
+    void print()
+    {
+        if (isEmpty())
+        {
+            cout << "it is empty ...!\n";
+        }
+        else
+        {
+            Node *curr = first;
+            while (curr != NULL)
+            {
+                cout << curr->item << " ";
+                curr = curr->next;
+            }
+            cout << endl;
+        }
+    }
+
+    void removeFirst()
+    {
+        if (isEmpty())
+        {
+            cout << "list is empty ...!\n";
+        }
+        else
+        {
+            Node *temp = first;
+            first = first->next;
+            temp->next = NULL;
+            delete temp;
+            length--;
+        }
+    }
+
+    void removeAtEnd()
+    {
+        if (isEmpty())
+        {
+            cout << "list is empty ...\n";
+        }
+        else if (length == 1)
+        {
+            delete first;
+            first = last = NULL;
+            length--;
+        }
+        else
+        {
+            Node *current = first->next;
+            Node *previous = first;
+            while (current != NULL)
+            {
+                previous = current;
+                current = current->next;
+            }
+            previous->next = NULL;
+            last = previous;
+            delete current;
+            length--;
+        }
+    }
+
+    void remove(int element)
+    {
+        Node *privious, *current;
+        if (isEmpty())
+        {
+            cout << "list is empty ...!\n";
+        }
+        else if (first->item == element)
+        {
+            current = first;
+            first = first->next;
+            delete current;
+            length--;
+            if (length == 0)
+            {
+                last = NULL;
+            }
+        }
+        else
+        {
+            current = first->next;
+            privious = first;
+            while (current != NULL)
+            {
+                if (current->item == element)
+                {
+                    break;
+                }
+                privious = current;
+                current = current->next;
+            }
+            if (current == NULL)
+            {
+                cout << "not found ...!\n";
+            }
+            else
+            {
+                privious->next = current->next;
+                if (current == last)
+                {
+                    last = privious;
+                }
+                delete current;
+                length--;
+            }
+        }
+    }
+    void removeAtPosition(int index)
+    {
+        if (isEmpty())
+        {
+            cout << "list is empty ...!\n";
+        }
+        else if (index < 0 || index >= length)
+        {
+            cout << "out of range ...!\n";
+        }
+        else if (length == 1)
+        {
+            removeAtEnd();
+        }
+        else if (index == 0)
+        {
+            removeFirst();
+        }
+        else
+        {
+            Node *temp, *priv;
+            temp = first->next;
+            priv = first;
+            int counter = 0;
+            while (temp != NULL)
+            {
+                counter++;
+                if (counter == index)
+                {
+                    break;
+                }
+                priv = temp;
+                temp = temp->next;
+            }
+            priv->next = temp->next;
+            if (temp == last)
+            {
+                last = priv;
+            }
+            delete temp, priv;
+
+            length--;
+        }
+    }
+    void getSize()
+    {
+        cout << length << endl;
+    }
+};
+
+int main()
+{
+    LinkedList l;
+    l.insertAtFirst(20);
+    l.insertAtFirst(50);
+    l.insertAtFirst(60);
+    l.insertAtFirst(40);
+    l.insertAtEnd(50);
+    l.insertAtEnd(13);
+    l.insertAtPosition(4, 70);
+    l.removeAtPosition(3);
+    l.reavers();
+    l.print();
+    l.removeAtEnd();
+    l.print(); // remove 13
+    l.removeFirst();
+    l.print(); // remove 40
+    l.remove(50);
+    l.remove(50);
+    l.print();
+    l.removeAtPosition(0);
+    cout << "found at position " << l.search(60) << endl;
+    l.print();
+    l.getSize();
+    l.print();
+}

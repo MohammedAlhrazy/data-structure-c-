@@ -1,0 +1,212 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class ArrayAsDataStractucr
+{
+    int *Array;
+    int maxSize;
+    int length;
+
+public:
+    ArrayAsDataStractucr(int size = 10)
+    {
+        if (size <= 0)
+        {
+            maxSize = size;
+        }
+        else
+        {
+            maxSize = size;
+            Array = new int[maxSize];
+            length = 0;
+        }
+    }
+    bool isEmpty()
+    {
+        return length == 0;
+    }
+    bool isFull()
+    {
+        return length == maxSize;
+    }
+
+    void insertAtPosition(int position, int element)
+    {
+        if (isFull())
+        {
+            cout << "array is full ...!\n";
+        }
+        else if (position > length || position < 0)
+        {
+            cout << " Out of range ...!\n";
+        }
+        else
+        {
+            for (size_t i = length; i > position; i--)
+            {
+                Array[i] = Array[i - 1];
+            }
+            Array[position] = element;
+            length++;
+        }
+    }
+    void removeAtPosition(int index)
+    {
+        if (isEmpty())
+        {
+            cout << "array is empty ...\n";
+        }
+        else if (index < 0 || index > length)
+        {
+            cout << " out of range ...!\n";
+        }
+        else
+        {
+            for (int i = index; i < length; i++)
+            {
+                Array[i] = Array[i + 1];
+            }
+            length--;
+        }
+    }
+
+    void removeAtFirst()
+    {
+        if (isEmpty())
+        {
+            cout << "Array iss empty ...!\n";
+        }
+        else
+        {
+            for (int i = 0; i < length; i++)
+            {
+                Array[i] = Array[i + 1];
+            }
+            length--;
+        }
+    }
+
+    void removeAtEnd()
+    {
+        if (isEmpty())
+        {
+            cout << "Array iss empty ...!\n";
+        }
+        else
+        {
+            length--;
+        }
+    }
+
+    void insertAtEnd(int element)
+    {
+        if (isFull())
+        {
+            cout << "Array is Full ...!\n";
+        }
+        else
+        {
+            Array[length] = element;
+            length++;
+        }
+    }
+
+    void getSize()
+    {
+        cout << length << endl;
+    }
+    ~ArrayAsDataStractucr()
+    {
+        delete[] Array;
+    }
+    void clear()
+    {
+        length = 0;
+    }
+
+    int search(int element)
+    {
+        for (size_t i = 0; i < length; i++)
+        {
+            if (Array[i] == element)
+            {
+                return 1;
+            }
+        }
+        return -1;
+    }
+    void updateAt(int position, int element)
+    {
+        if (position >= length || position < 0)
+        {
+            cout << "out of range ...!\n";
+        }
+        else
+        {
+            Array[position] = element;
+        }
+    }
+    void insertWithoutDebulcate(int element)
+    {
+        if (isFull())
+        {
+            cout << "Array is full ...!\n";
+        }
+        else if (search(element) == 1)
+        {
+            cout << "it is there we can not add this element ...\n";
+        }
+        else
+        {
+            Array[length] = element;
+            length++;
+        }
+    }
+    void getElement(int index)
+    {
+        if (isEmpty())
+        {
+            cout << "array is empty ...\n";
+        }
+        else if (index < 0 || index >= length)
+        {
+            cout << "out of range .. \n";
+        }
+        else
+        {
+            cout << "element there is :" << Array[index] << endl;
+        }
+    }
+    void print()
+    {
+        for (size_t i = 0; i < length; i++)
+        {
+            cout << Array[i] << " ";
+        }
+        cout << endl;
+    }
+};
+
+int main()
+{
+    ArrayAsDataStractucr array(20);
+    array.insertAtEnd(10);
+    array.insertAtEnd(80);
+    array.insertAtEnd(20);
+    array.insertAtEnd(30);
+    array.insertWithoutDebulcate(80);
+    // if id the element located
+    cout << array.search(20) << endl;
+    array.updateAt(3, 50);
+    array.insertAtEnd(100);
+    array.getSize();
+    array.insertAtPosition(5, 90);
+    array.print(); // add 90
+    array.removeAtEnd();
+    array.print(); // remove 90
+    array.removeAtFirst();
+    array.print(); // remove 10
+    array.removeAtPosition(1);
+    array.print();
+}

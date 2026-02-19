@@ -1,0 +1,145 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class LinkedQueue
+{
+private:
+    struct Node
+    {
+        int item;
+        Node *next;
+    };
+
+    Node *front;
+    Node *back;
+    int length;
+
+public:
+    LinkedQueue()
+    {
+        front = back = NULL;
+        length = 0;
+    }
+
+    bool isEmpty()
+    {
+        return length == 0;
+    }
+
+    void push(int element)
+    {
+        if (isEmpty())
+        {
+            front = new Node;
+            front->item = element;
+            front->next = NULL;
+            back = front;
+            length++;
+        }
+        else
+        {
+            Node *newNode = new Node;
+            newNode->item = element;
+            newNode->next = NULL;
+            back->next = newNode;
+            back = newNode;
+            length++;
+        }
+    }
+
+    void deQueue()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue Is Empty \n";
+        }
+        else
+        {
+            Node *temp = front;
+            front = front->next;
+            temp->next = NULL;
+            delete temp;
+            length--;
+        }
+    }
+
+    void getFront()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue Is Empty\n";
+        }
+        else
+        {
+            cout << front->item << endl;
+        }
+    }
+
+    void getBack()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue Is Empty\n";
+        }
+        else
+        {
+            cout << back->item << endl;
+        }
+    }
+
+    void display()
+    {
+        if (isEmpty())
+        {
+            cout << "The Queue Is Empty\n";
+        }
+        else
+        {
+            Node *current = front;
+            while (current != NULL)
+            {
+                cout << current->item << " ";
+                current = current->next;
+            }
+            delete current;
+        }
+    }
+
+    void clear()
+    {
+        if (isEmpty())
+        {
+            cout << "The Queue Is Empty\n";
+        }
+        else
+        {
+            Node *current;
+            while (front != NULL)
+            {
+                current = front;
+                front = front->next;
+                delete current;
+            }
+            back = NULL;
+            length = 0;
+        }
+    }
+
+    void getSize()
+    {
+        cout << length << endl;
+    }
+};
+
+int main()
+{
+    LinkedQueue link;
+    link.push(10);
+    link.push(30);
+    link.push(80);
+    link.push(70);
+    link.getBack();
+    link.getFront();
+    link.getSize();
+}

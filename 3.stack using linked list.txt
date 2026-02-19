@@ -1,0 +1,116 @@
+#include <iostream>
+using namespace std;
+
+template <class t>
+class stackUsingLinkedList
+{
+    struct Node
+    {
+        t item;
+        Node *next;
+    };
+    Node *top, *curren;
+
+public:
+    stackUsingLinkedList()
+    {
+        top = NULL;
+    }
+
+    void push(t newitem)
+    {
+        Node *addItem = new Node;
+        if (addItem == NULL)
+        {
+            cout << "\n unlocated memory\n";
+        }
+        else
+        {
+            addItem->item = newitem;
+            addItem->next = top;
+            top = addItem;
+        }
+    }
+
+    bool isEmpty()
+    {
+        return top == NULL;
+    }
+
+    void pop()
+    {
+        if (isEmpty())
+        {
+            cout << "\nlist is empty to pop\n";
+        }
+        else
+        {
+            Node *temp = top;
+            top = top->next;
+            temp = temp->next = NULL;
+            delete temp;
+        }
+    }
+
+    void pop(t &getDeletedElement)
+    {
+        if (isEmpty())
+        {
+            cout << "\nlist is empty to pop\n";
+        }
+        else
+        {
+            getDeletedElement = top->item;
+            Node *temp = top;
+            top = top->next;
+            temp = temp->next = NULL;
+            delete temp;
+        }
+    }
+
+    void getTop(t &gettop)
+    {
+        if (isEmpty())
+        {
+            cout << "\nlist is empty to get top\n";
+        }
+        else
+        {
+            gettop = top->item;
+        }
+    }
+
+    void display()
+    {
+        if (isEmpty())
+        {
+            cout << "\n list is empty\n";
+        }
+        else
+        {
+            curren = top;
+            cout << "[ ";
+            while (curren != NULL)
+            {
+                cout << curren->item << " ";
+                curren = curren->next;
+            }
+            cout << " ]\n";
+        }
+    }
+};
+
+int main()
+{
+    stackUsingLinkedList<int> s;
+    s.push(50);
+    s.push(30);
+    s.push(40);
+    s.push(80);
+    s.display();
+    s.pop();
+    s.display();
+    int x = 0;
+    s.getTop(x);
+    cout << x;
+}

@@ -1,0 +1,257 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class DoubleLinkedList
+{
+    struct Node
+    {
+        int item;
+        Node *priv;
+        Node *next;
+    };
+    Node *first, *last;
+    int length;
+
+public:
+    DoubleLinkedList()
+    {
+        first = last = NULL;
+        length = 0;
+    }
+    bool isEmpty()
+    {
+        return length == 0;
+    }
+    void insertAtEnd(int element)
+    {
+        Node *newNode = new Node;
+        newNode->item = element;
+        if (isEmpty())
+        {
+            first = last = newNode;
+            newNode->next = newNode->priv = NULL;
+        }
+        else
+        {
+            newNode->next = NULL;
+            newNode->priv = last;
+            last->next = newNode;
+            last = newNode;
+        }
+        length++;
+    }
+
+    void insertAtFirst(int element)
+    {
+        Node *newNode = new Node;
+        newNode->item = element;
+        if (isEmpty())
+        {
+            first = last = newNode;
+            newNode->next = newNode->priv = NULL;
+        }
+        else
+        {
+            newNode->next = first;
+            newNode->priv = NULL;
+            first->priv = newNode;
+            first = newNode;
+        }
+        length++;
+    }
+
+    void insertAtPosition(int position, int element)
+    {
+        if (position > length || position < 0)
+        {
+            cout << "out of range ...!\n";
+        }
+        else
+        {
+            if (position == 0)
+            {
+                insertAtFirst(element);
+            }
+            else if (position == length)
+            {
+                insertAtEnd(element);
+            }
+            else
+            {
+                Node *newNode = new Node;
+                ;
+                newNode->item = element;
+                Node *temp = first->next;
+                for (int i = 1; i < position; i++)
+                {
+                    temp = temp->next;
+                }
+                newNode->next = temp->next;
+                newNode->priv = temp;
+                temp->next->priv = newNode;
+                temp->next = newNode;
+                length++;
+            }
+        }
+    }
+
+    void reverse()
+    {
+        if (isEmpty())
+        {
+            cout << "the list is empty ...!" << endl;
+        }
+        else
+        {
+            Node *temp = last;
+            while (temp != NULL)
+            {
+                cout << temp->item << "  ";
+                temp = temp->priv;
+            }
+            cout << endl;
+            delete temp;
+        }
+    }
+
+    void deleteAtFirst()
+    {
+        if (isEmpty())
+        {
+            cout << "the list is empty ...!" << endl;
+        }
+        else
+        {
+            Node *temp = first;
+            first = first->next;
+            first->priv = NULL;
+            temp->next = NULL;
+            delete temp;
+        }
+        length--;
+    }
+
+    void deleteAtEnd()
+    {
+        if (isEmpty())
+        {
+            cout << "the list is empty ...!" << endl;
+        }
+        else
+        {
+            Node *temp = last;
+            last = last->priv;
+            last->next = NULL;
+            temp->priv = NULL;
+            delete temp;
+        }
+        length--;
+    }
+
+    void dleteElement(int element)
+    {
+        if (isEmpty())
+        {
+            cout << "the list is empty ...!" << endl;
+        }
+        else
+        {
+
+            if (first->item == element && first->next == NULL)
+            {
+                delete first;
+                first = last = NULL;
+            }
+            else if (first->item == element)
+            {
+                deleteAtFirst();
+            }
+
+            else if (last->item == element)
+            {
+                deleteAtEnd();
+            }
+            else
+            {
+                Node *temp = first->next;
+                while (temp->next != NULL && temp->item != element)
+                {
+                    temp = temp->next;
+                }
+
+                if (temp->next == NULL)
+                {
+                    cout << " element not found ...!" << endl;
+                }
+                else
+                {
+                    temp->priv->next = temp->next;
+                    temp->next->priv = temp->priv;
+                    temp->next = NULL;
+                    temp->priv = NULL;
+                    delete temp;
+                }
+            }
+        }
+    }
+
+    void print()
+    {
+        if (isEmpty())
+        {
+            cout << "the list is empty ...!" << endl;
+        }
+        else
+        {
+            Node *temp = first;
+            while (temp != NULL)
+            {
+                cout << temp->item << "  ";
+                temp = temp->next;
+            }
+            cout << endl;
+            delete temp;
+        }
+    }
+
+    void getSize()
+    {
+        cout << length << endl;
+    }
+    ~DoubleLinkedList()
+    {
+        Node *temp;
+        while (first != NULL)
+        {
+            temp = first;
+            first = first->next;
+            delete temp;
+        }
+        last = NULL;
+        length = 0;
+    }
+};
+
+int main()
+{
+    DoubleLinkedList d;
+    d.insertAtEnd(10);
+    d.insertAtEnd(20);
+    d.insertAtEnd(30);
+    d.insertAtEnd(400);
+    d.print();
+    d.insertAtFirst(50);
+    d.insertAtFirst(600);
+    d.insertAtFirst(70);
+    d.print();
+    d.insertAtPosition(4, 300);
+    d.print();
+    d.deleteAtEnd();
+    d.print();
+    d.deleteAtFirst();
+    d.print();
+    d.dleteElement(20);
+    d.print();
+    d.reverse();
+}
